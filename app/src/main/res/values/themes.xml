@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.GbsAssetTracking" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/light_color</item>
+        <item name="fontFamily">@font/cairo_font</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="alerter_text_appearance">
+        <item name="android:textColor">#fff</item>
+    </style>
+</resources>

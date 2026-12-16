@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/splashFragment">
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="net.gbs.gbsassettracking.ui.settings.SettingsFragment"
+        android:label="fragment_settings"
+        tools:layout="@layout/fragment_settings" />
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="net.gbs.gbsassettracking.ui.login.LoginFragment"
+        android:label="fragment_login"
+        tools:layout="@layout/fragment_login" >
+        <action
+            android:id="@+id/action_loginFragment_to_settingsFragment"
+            app:destination="@id/settingsFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_mainMenuFragment"
+            app:destination="@id/mainMenuFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_adminMenuFragment"
+            app:destination="@id/adminMenuFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="net.gbs.gbsassettracking.ui.splash.SplashFragment"
+        android:label="fragment_splash"
+        tools:layout="@layout/fragment_splash" >
+        <action
+            android:id="@+id/action_splashFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+      />
+    </fragment>
+    <fragment
+        android:id="@+id/mainMenuFragment"
+        android:name="net.gbs.gbsassettracking.ui.main.MainMenuFragment"
+        android:label="fragment_main_menu"
+        tools:layout="@layout/fragment_main_menu" >
+        <action
+            android:id="@+id/action_mainMenuFragment_to_selectLocationFragment"
+            app:destination="@id/selectLocationFragment" />
+        <action
+            android:id="@+id/action_mainMenuFragment_to_transferMenuFragment"
+            app:destination="@id/transferMenuFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/transferMenuFragment"
+        android:name="net.gbs.gbsassettracking.ui.transfer.menu.TransferMenuFragment"
+        android:label="fragment_transfer_menu"
+        tools:layout="@layout/fragment_transfer_menu">
+        <action
+            android:id="@+id/action_transferMenuFragment_to_createTransferRequestFragment"
+            app:destination="@id/createTransferRequestFragment" />
+        <action
+            android:id="@+id/action_transferMenuFragment_to_myRequestsFragment"
+            app:destination="@id/myRequestsFragment" />
+        <action
+            android:id="@+id/action_transferMenuFragment_to_pendingApprovalsFragment"
+            app:destination="@id/pendingApprovalsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/createTransferRequestFragment"
+        android:name="net.gbs.gbsassettracking.ui.transfer.create.CreateTransferRequestFragment"
+        android:label="fragment_create_transfer_request"
+        tools:layout="@layout/fragment_create_transfer_request" />
+    <fragment
+        android:id="@+id/myRequestsFragment"
+        android:name="net.gbs.gbsassettracking.ui.transfer.my_requests.MyRequestsFragment"
+        android:label="fragment_my_requests"
+        tools:layout="@layout/fragment_my_requests">
+        <action
+            android:id="@+id/action_myRequestsFragment_to_requestDetailsFragment"
+            app:destination="@id/requestDetailsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/pendingApprovalsFragment"
+        android:name="net.gbs.gbsassettracking.ui.transfer.pending.PendingApprovalsFragment"
+        android:label="fragment_pending_approvals"
+        tools:layout="@layout/fragment_pending_approvals">
+        <action
+            android:id="@+id/action_pendingApprovalsFragment_to_requestDetailsFragment"
+            app:destination="@id/requestDetailsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/requestDetailsFragment"
+        android:name="net.gbs.gbsassettracking.ui.transfer.details.RequestDetailsFragment"
+        android:label="fragment_request_details"
+        tools:layout="@layout/fragment_request_details">
+        <action
+            android:id="@+id/action_requestDetailsFragment_to_createTransferRequestFragment"
+            app:destination="@id/createTransferRequestFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/selectLocationFragment"
+        android:name="net.gbs.gbsassettracking.ui.select_location.SelectLocationFragment"
+        android:label="fragment_select_location"
+        tools:layout="@layout/fragment_select_location" >
+        <action
+            android:id="@+id/action_selectLocationFragment_to_startTrackingFragment"
+            app:destination="@id/startTrackingFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/startTrackingFragment"
+        android:name="net.gbs.gbsassettracking.ui.start_tracking.StartTrackingFragment"
+        android:label="fragment_start_tracking"
+        tools:layout="@layout/fragment_start_tracking" />
+    <fragment
+        android:id="@+id/adminMenuFragment"
+        android:name="net.gbs.gbsassettracking.ui.admin_menu.AdminMenuFragment"
+        android:label="fragment_admin_menu"
+        tools:layout="@layout/fragment_admin_menu" >
+        <action
+            android:id="@+id/action_adminMenuFragment_to_mainMenuFragment"
+            app:destination="@id/mainMenuFragment" />
+        <action
+            android:id="@+id/action_adminMenuFragment_to_importExportMenuFragment"
+            app:destination="@id/importExportMenuFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/importExportMenuFragment"
+        android:name="net.gbs.gbsassettracking.ui.import_export.menu.ImportExportMenuFragment"
+        android:label="fragment_import_export_menu"
+        tools:layout="@layout/fragment_import_export_menu" >
+        <action
+            android:id="@+id/action_importExportMenuFragment_to_importDataFromFilesFragment"
+            app:destination="@id/importDataFromFilesFragment" />
+        <action
+            android:id="@+id/action_importExportMenuFragment_to_importDataFromApiFragment"
+            app:destination="@id/importDataFromApiFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/importDataFromFilesFragment"
+        android:name="net.gbs.gbsassettracking.ui.import_export.import_data_from_files.ImportDataFromFilesFragment"
+        android:label="fragment_import_data_from_files"
+        tools:layout="@layout/fragment_import_data_from_files" />
+    <fragment
+        android:id="@+id/importDataFromApiFragment"
+        android:name="net.gbs.gbsassettracking.ui.import_export.import_data_from_api.ImportDataFromApiFragment"
+        android:label="fragment_import_data_from_api"
+        tools:layout="@layout/fragment_import_data_from_api" />
+</navigation>
